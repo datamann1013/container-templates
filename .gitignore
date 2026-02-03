@@ -1,0 +1,26 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.log
+tmp/
+temp/
+
+# Test artifacts
+test-results/
+
+# Local configuration overrides
+*.local
+.env
+.env.local
+
+# Podman/Docker
+*.tar

@@ -1,0 +1,16 @@
+# React TypeScript + Vite DevContainer
+# Full React development environment with TypeScript
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-react:node20-barebones
+
+USER vscode
+
+# Install global tools
+RUN npm install -g typescript eslint prettier
+
+WORKDIR /workspace
+
+EXPOSE 5173
+
+CMD ["sleep", "infinity"]

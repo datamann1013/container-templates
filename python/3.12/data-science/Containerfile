@@ -1,0 +1,46 @@
+# Python 3.12 Data Science DevContainer
+# Full data science stack with Jupyter, NumPy, Pandas, etc.
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.12-barebones
+
+USER root
+
+# Install system dependencies for data science packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # For matplotlib
+    libfreetype6-dev \
+    libpng-dev \
+    # For scipy/numpy
+    libopenblas-dev \
+    liblapack-dev \
+    gfortran \
+    # For general use
+    graphviz \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install data science packages
+RUN pip install --break-system-packages \
+    numpy \
+    pandas \
+    matplotlib \
+    seaborn \
+    scipy \
+    scikit-learn \
+    jupyter \
+    jupyterlab \
+    notebook \
+    ipywidgets \
+    plotly \
+    statsmodels \
+    openpyxl \
+    xlrd
+
+USER vscode
+
+WORKDIR /workspace
+
+# Jupyter port
+EXPOSE 8888
+
+CMD ["sleep", "infinity"]

@@ -1,0 +1,36 @@
+# Python 3.11 Data Science DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.11-barebones
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libfreetype6-dev \
+    libpng-dev \
+    libopenblas-dev \
+    liblapack-dev \
+    gfortran \
+    graphviz \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --break-system-packages \
+    numpy \
+    pandas \
+    matplotlib \
+    seaborn \
+    scipy \
+    scikit-learn \
+    jupyter \
+    jupyterlab \
+    notebook \
+    ipywidgets \
+    plotly \
+    statsmodels \
+    openpyxl \
+    xlrd
+
+USER vscode
+WORKDIR /workspace
+EXPOSE 8888
+CMD ["sleep", "infinity"]

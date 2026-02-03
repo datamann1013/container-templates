@@ -1,0 +1,30 @@
+# Python 3.11 FastAPI DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.11-barebones
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --break-system-packages \
+    fastapi \
+    "uvicorn[standard]" \
+    sqlalchemy \
+    alembic \
+    psycopg2-binary \
+    asyncpg \
+    python-dotenv \
+    pydantic \
+    pydantic-settings \
+    python-multipart \
+    httpx \
+    pytest \
+    pytest-asyncio
+
+USER vscode
+WORKDIR /workspace
+EXPOSE 8000
+CMD ["sleep", "infinity"]

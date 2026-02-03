@@ -1,0 +1,15 @@
+# Java 17 Spring Boot DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-java:17-maven
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+USER vscode
+WORKDIR /workspace
+EXPOSE 8080
+CMD ["sleep", "infinity"]

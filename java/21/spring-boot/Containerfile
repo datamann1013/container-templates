@@ -1,0 +1,21 @@
+# Java 21 Spring Boot DevContainer
+# Full Spring Boot development environment
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-java:21-maven
+
+USER root
+
+# Install additional tools for Spring development
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+USER vscode
+
+WORKDIR /workspace
+
+# Spring Boot default port
+EXPOSE 8080
+
+CMD ["sleep", "infinity"]

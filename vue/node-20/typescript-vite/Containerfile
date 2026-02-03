@@ -1,0 +1,15 @@
+# Vue TypeScript + Vite DevContainer
+# Full Vue 3 development environment with TypeScript and Pinia
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-vue:node20-barebones
+
+USER vscode
+
+RUN npm install -g typescript eslint prettier
+
+WORKDIR /workspace
+
+EXPOSE 5173
+
+CMD ["sleep", "infinity"]

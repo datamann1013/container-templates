@@ -1,0 +1,37 @@
+# Python 3.12 FastAPI DevContainer
+# FastAPI development environment with async support
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.12-barebones
+
+USER root
+
+# Install database client libraries
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install FastAPI and related packages
+RUN pip install --break-system-packages \
+    fastapi \
+    "uvicorn[standard]" \
+    sqlalchemy \
+    alembic \
+    psycopg2-binary \
+    asyncpg \
+    python-dotenv \
+    pydantic \
+    pydantic-settings \
+    python-multipart \
+    httpx \
+    pytest \
+    pytest-asyncio
+
+USER vscode
+
+WORKDIR /workspace
+
+# Default Uvicorn port
+EXPOSE 8000
+
+CMD ["sleep", "infinity"]

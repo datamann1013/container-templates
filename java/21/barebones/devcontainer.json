@@ -1,0 +1,33 @@
+{
+  "name": "Java 21",
+  "image": "ghcr.io/datamann1013/devcontainer-java:21-barebones",
+
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+
+  "runArgs": [
+    "--userns=keep-id"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.java",
+        "vscjava.vscode-java-debug",
+        "vscjava.vscode-java-test",
+        "vscjava.vscode-java-dependency",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "java.configuration.detectJdksAtStart": true,
+        "java.compile.nullAnalysis.mode": "automatic"
+      }
+    }
+  },
+
+  "postCreateCommand": "java --version"
+}

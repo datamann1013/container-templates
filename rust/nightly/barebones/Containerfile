@@ -1,0 +1,26 @@
+# Rust Nightly Barebones DevContainer
+# Minimal Rust nightly environment
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-base:latest
+
+USER root
+
+ENV RUSTUP_HOME=/usr/local/rustup
+ENV CARGO_HOME=/usr/local/cargo
+ENV PATH="/usr/local/cargo/bin:${PATH}"
+
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain nightly --profile minimal && \
+    chmod -R a+w $RUSTUP_HOME $CARGO_HOME
+
+RUN mkdir -p /home/vscode/.cargo && \
+    chown -R vscode:vscode /home/vscode/.cargo
+
+USER vscode
+
+ENV CARGO_HOME=/home/vscode/.cargo
+ENV PATH="/home/vscode/.cargo/bin:${PATH}"
+
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]

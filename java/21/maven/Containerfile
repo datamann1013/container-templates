@@ -1,0 +1,22 @@
+# Java 21 Maven DevContainer
+# OpenJDK with Maven build tool
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-java:21-barebones
+
+USER root
+
+# Install Maven
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    maven \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create Maven repository directory
+RUN mkdir -p /home/vscode/.m2 && \
+    chown -R vscode:vscode /home/vscode/.m2
+
+USER vscode
+
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]

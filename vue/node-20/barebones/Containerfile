@@ -1,0 +1,27 @@
+# Vue Node 20 Barebones DevContainer
+# Minimal Node.js environment for Vue development
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-base:latest
+
+USER root
+
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN npm install -g yarn
+
+RUN mkdir -p /home/vscode/.npm-global && \
+    chown -R vscode:vscode /home/vscode/.npm-global
+
+USER vscode
+
+ENV NPM_CONFIG_PREFIX=/home/vscode/.npm-global
+ENV PATH="/home/vscode/.npm-global/bin:${PATH}"
+
+WORKDIR /workspace
+
+EXPOSE 5173
+
+CMD ["sleep", "infinity"]

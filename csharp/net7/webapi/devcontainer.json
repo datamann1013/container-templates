@@ -1,0 +1,37 @@
+{
+  "name": ".NET 7 Web API",
+  "image": "ghcr.io/datamann1013/devcontainer-csharp:net7-webapi",
+
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+
+  "runArgs": ["--userns=keep-id"],
+
+  "forwardPorts": [5000, 5001],
+  "portsAttributes": {
+    "5000": { "label": "HTTP", "onAutoForward": "notify" },
+    "5001": { "label": "HTTPS", "onAutoForward": "notify" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.vscode-dotnet-runtime",
+        "humao.rest-client",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "*.sln",
+        "[csharp]": { "editor.formatOnSave": true }
+      }
+    }
+  },
+
+  "postCreateCommand": "dotnet --version && dotnet tool list -g"
+}

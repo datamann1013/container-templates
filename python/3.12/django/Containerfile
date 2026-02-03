@@ -1,0 +1,35 @@
+# Python 3.12 Django DevContainer
+# Full Django development environment with DRF and PostgreSQL support
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.12-barebones
+
+USER root
+
+# Install PostgreSQL client libraries (for psycopg2)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Django and related packages
+RUN pip install --break-system-packages \
+    Django \
+    djangorestframework \
+    django-cors-headers \
+    django-filter \
+    django-extensions \
+    psycopg2-binary \
+    python-dotenv \
+    dj-database-url \
+    whitenoise \
+    gunicorn
+
+USER vscode
+
+WORKDIR /workspace
+
+# Default Django port
+EXPOSE 8000
+
+CMD ["sleep", "infinity"]

@@ -1,0 +1,179 @@
+# DevContainer Templates - Image Registry Configuration
+# This file defines all images and their build order
+
+registry: ghcr.io/datamann1013
+
+# Build order matters - dependencies must be built first
+# Each image specifies what it depends on
+
+images:
+  # ============================================
+  # Base Image - No dependencies
+  # ============================================
+  - name: devcontainer-base
+    path: common-tools/base
+    tags: ["latest"]
+    depends_on: []
+
+  # ============================================
+  # Python Images
+  # ============================================
+  - name: devcontainer-python
+    path: python/3.12/barebones
+    tags: ["3.12-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-python
+    path: python/3.12/django
+    tags: ["3.12-django"]
+    depends_on: ["devcontainer-python:3.12-barebones"]
+
+  - name: devcontainer-python
+    path: python/3.12/fastapi
+    tags: ["3.12-fastapi"]
+    depends_on: ["devcontainer-python:3.12-barebones"]
+
+  - name: devcontainer-python
+    path: python/3.12/data-science
+    tags: ["3.12-data-science"]
+    depends_on: ["devcontainer-python:3.12-barebones"]
+
+  - name: devcontainer-python
+    path: python/3.11/barebones
+    tags: ["3.11-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-python
+    path: python/3.11/django
+    tags: ["3.11-django"]
+    depends_on: ["devcontainer-python:3.11-barebones"]
+
+  - name: devcontainer-python
+    path: python/3.11/fastapi
+    tags: ["3.11-fastapi"]
+    depends_on: ["devcontainer-python:3.11-barebones"]
+
+  - name: devcontainer-python
+    path: python/3.11/data-science
+    tags: ["3.11-data-science"]
+    depends_on: ["devcontainer-python:3.11-barebones"]
+
+  # ============================================
+  # C# / .NET Images
+  # ============================================
+  - name: devcontainer-csharp
+    path: csharp/net8/barebones
+    tags: ["net8-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-csharp
+    path: csharp/net8/webapi
+    tags: ["net8-webapi"]
+    depends_on: ["devcontainer-csharp:net8-barebones"]
+
+  - name: devcontainer-csharp
+    path: csharp/net7/barebones
+    tags: ["net7-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-csharp
+    path: csharp/net7/webapi
+    tags: ["net7-webapi"]
+    depends_on: ["devcontainer-csharp:net7-barebones"]
+
+  # ============================================
+  # React Images
+  # ============================================
+  - name: devcontainer-react
+    path: react/node-20/barebones
+    tags: ["node20-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-react
+    path: react/node-20/typescript-vite
+    tags: ["node20-typescript-vite"]
+    depends_on: ["devcontainer-react:node20-barebones"]
+
+  - name: devcontainer-react
+    path: react/node-18/barebones
+    tags: ["node18-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-react
+    path: react/node-18/typescript-vite
+    tags: ["node18-typescript-vite"]
+    depends_on: ["devcontainer-react:node18-barebones"]
+
+  # ============================================
+  # Vue Images
+  # ============================================
+  - name: devcontainer-vue
+    path: vue/node-20/barebones
+    tags: ["node20-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-vue
+    path: vue/node-20/typescript-vite
+    tags: ["node20-typescript-vite"]
+    depends_on: ["devcontainer-vue:node20-barebones"]
+
+  - name: devcontainer-vue
+    path: vue/node-18/barebones
+    tags: ["node18-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-vue
+    path: vue/node-18/typescript-vite
+    tags: ["node18-typescript-vite"]
+    depends_on: ["devcontainer-vue:node18-barebones"]
+
+  # ============================================
+  # Java Images
+  # ============================================
+  - name: devcontainer-java
+    path: java/21/barebones
+    tags: ["21-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-java
+    path: java/21/spring-boot
+    tags: ["21-spring-boot"]
+    depends_on: ["devcontainer-java:21-barebones"]
+
+  - name: devcontainer-java
+    path: java/21/maven
+    tags: ["21-maven"]
+    depends_on: ["devcontainer-java:21-barebones"]
+
+  - name: devcontainer-java
+    path: java/17/barebones
+    tags: ["17-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-java
+    path: java/17/spring-boot
+    tags: ["17-spring-boot"]
+    depends_on: ["devcontainer-java:17-barebones"]
+
+  - name: devcontainer-java
+    path: java/17/maven
+    tags: ["17-maven"]
+    depends_on: ["devcontainer-java:17-barebones"]
+
+  # ============================================
+  # Rust Images
+  # ============================================
+  - name: devcontainer-rust
+    path: rust/stable/barebones
+    tags: ["stable-barebones"]
+    depends_on: ["devcontainer-base:latest"]
+
+  - name: devcontainer-rust
+    path: rust/stable/full
+    tags: ["stable-full"]
+    depends_on: ["devcontainer-rust:stable-barebones"]
+
+  - name: devcontainer-rust
+    path: rust/nightly/barebones
+    tags: ["nightly-barebones"]
+    depends_on: ["devcontainer-base:latest"]

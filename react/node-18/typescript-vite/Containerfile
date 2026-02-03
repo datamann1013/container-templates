@@ -1,0 +1,12 @@
+# React TypeScript + Vite (Node 18) DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-react:node18-barebones
+
+USER vscode
+
+RUN npm install -g typescript eslint prettier
+
+WORKDIR /workspace
+EXPOSE 5173
+CMD ["sleep", "infinity"]

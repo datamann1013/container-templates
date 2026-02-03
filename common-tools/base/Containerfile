@@ -1,0 +1,78 @@
+# DevContainer Base Image
+# This is the foundation for all other devcontainer images
+# Based on Debian for consistency across all language images
+
+FROM debian:bookworm-slim
+
+LABEL maintainer="your-org"
+LABEL org.opencontainers.image.source="https://github.com/your-org/container-templates"
+LABEL org.opencontainers.image.description="DevContainer Base Image"
+
+# Avoid prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install essential tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # Version control
+    git \
+    git-lfs \
+    # Network tools
+    curl \
+    wget \
+    ca-certificates \
+    openssh-client \
+    # Shell and utilities
+    bash \
+    bash-completion \
+    zsh \
+    vim \
+    nano \
+    less \
+    jq \
+    # Process management
+    procps \
+    htop \
+    # Build essentials (many languages need these)
+    build-essential \
+    pkg-config \
+    # Locales
+    locales \
+    # Sudo for non-root user
+    sudo \
+    # GPG for package verification
+    gnupg2 \
+    # Miscellaneous
+    zip \
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up locales
+RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && \
+    locale-gen
+ENV LANG=en_US.UTF-8
+ENV LANGUAGE=en_US:en
+ENV LC_ALL=en_US.UTF-8
+
+# Create vscode user with UID 1000 (matches most host users)
+RUN groupadd --gid 1000 vscode && \
+    useradd --uid 1000 --gid 1000 -m vscode && \
+    echo "vscode ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/vscode && \
+    chmod 0440 /etc/sudoers.d/vscode
+
+# Create workspace directory
+RUN mkdir -p /workspace && chown vscode:vscode /workspace
+
+# Set up bash completion
+RUN echo "if [ -f /etc/bash_completion ]; then . /etc/bash_completion; fi" >> /home/vscode/.bashrc
+
+# Set default shell to bash
+SHELL ["/bin/bash", "-c"]
+
+# Set working directory
+WORKDIR /workspace
+
+# Default to vscode user
+USER vscode
+
+# Keep container running (for devcontainer use)
+CMD ["sleep", "infinity"]

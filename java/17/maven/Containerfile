@@ -1,0 +1,17 @@
+# Java 17 Maven DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-java:17-barebones
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    maven \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /home/vscode/.m2 && \
+    chown -R vscode:vscode /home/vscode/.m2
+
+USER vscode
+WORKDIR /workspace
+CMD ["sleep", "infinity"]

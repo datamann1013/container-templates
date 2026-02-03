@@ -1,0 +1,106 @@
+# DevContainer Templates - Version Tracking
+# This file tracks the current semantic version for each image tag
+# Updated automatically by the promote.sh script
+
+devcontainer-base:
+  current: "1.0.0"
+  latest_build: "2026-02-03"
+
+devcontainer-python:
+  "3.12-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.12-django":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.12-fastapi":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.12-data-science":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.11-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.11-django":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.11-fastapi":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "3.11-data-science":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+
+devcontainer-csharp:
+  "net8-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "net8-webapi":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "net7-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "net7-webapi":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+
+devcontainer-react:
+  "node20-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node20-typescript-vite":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node18-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node18-typescript-vite":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+
+devcontainer-vue:
+  "node20-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node20-typescript-vite":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node18-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "node18-typescript-vite":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+
+devcontainer-java:
+  "21-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "21-spring-boot":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "21-maven":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "17-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "17-spring-boot":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "17-maven":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+
+devcontainer-rust:
+  "stable-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "stable-full":
+    current: "1.0.0"
+    latest_build: "2026-02-03"
+  "nightly-barebones":
+    current: "1.0.0"
+    latest_build: "2026-02-03"

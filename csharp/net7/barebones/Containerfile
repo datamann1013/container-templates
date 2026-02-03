@@ -1,0 +1,28 @@
+# .NET 7 Barebones DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-base:latest
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    apt-transport-https \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -sSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft.gpg && \
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.gpg] https://packages.microsoft.com/debian/12/prod bookworm main" > /etc/apt/sources.list.d/microsoft.list
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    dotnet-sdk-7.0 \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
+ENV DOTNET_NOLOGO=1
+ENV PATH="${PATH}:/home/vscode/.dotnet/tools"
+
+RUN mkdir -p /home/vscode/.dotnet/tools && \
+    chown -R vscode:vscode /home/vscode/.dotnet
+
+USER vscode
+WORKDIR /workspace
+CMD ["sleep", "infinity"]

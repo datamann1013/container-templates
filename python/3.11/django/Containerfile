@@ -1,0 +1,28 @@
+# Python 3.11 Django DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-python:3.11-barebones
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --break-system-packages \
+    Django \
+    djangorestframework \
+    django-cors-headers \
+    django-filter \
+    django-extensions \
+    psycopg2-binary \
+    python-dotenv \
+    dj-database-url \
+    whitenoise \
+    gunicorn
+
+USER vscode
+WORKDIR /workspace
+EXPOSE 8000
+CMD ["sleep", "infinity"]

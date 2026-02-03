@@ -1,0 +1,39 @@
+{
+  "name": "Python 3.11 FastAPI",
+  "image": "ghcr.io/datamann1013/devcontainer-python:3.11-fastapi",
+
+  "remoteUser": "vscode",
+  "containerUser": "vscode",
+  "updateRemoteUserUID": true,
+
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+
+  "runArgs": ["--userns=keep-id"],
+
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "FastAPI", "onAutoForward": "notify" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.debugpy",
+        "charliermarsh.ruff",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        }
+      }
+    }
+  },
+
+  "postCreateCommand": "python --version && python -c 'import fastapi; print(f\"FastAPI {fastapi.__version__}\")'"
+}

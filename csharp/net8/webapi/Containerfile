@@ -1,0 +1,25 @@
+# .NET 8 Web API DevContainer
+# ASP.NET Core with Entity Framework and Swagger
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-csharp:net8-barebones
+
+USER root
+
+# Install additional tools for web development
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER vscode
+
+# Install global tools
+RUN dotnet tool install -g dotnet-ef && \
+    dotnet tool install -g dotnet-aspnet-codegenerator
+
+WORKDIR /workspace
+
+# ASP.NET Core ports
+EXPOSE 5000 5001
+
+CMD ["sleep", "infinity"]

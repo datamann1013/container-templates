@@ -1,0 +1,19 @@
+# .NET 7 Web API DevContainer
+
+ARG REGISTRY=ghcr.io/datamann1013
+FROM ${REGISTRY}/devcontainer-csharp:net7-barebones
+
+USER root
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER vscode
+
+RUN dotnet tool install -g dotnet-ef && \
+    dotnet tool install -g dotnet-aspnet-codegenerator
+
+WORKDIR /workspace
+EXPOSE 5000 5001
+CMD ["sleep", "infinity"]
